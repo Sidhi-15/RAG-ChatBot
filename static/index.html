@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAG Assistant - PDF Q&A</title>
+    <title>QueryNest - PDF Q&A</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -12,11 +12,16 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="app-logo">
-                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
-                        <polyline points="13 2 13 9 20 9"></polyline>
-                    </svg>
-                    <span class="logo-text">RAG Assistant</span>
+                    <div class="logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3 3.8 7.2 12 11.5l8.2-4.3L12 3Z"></path>
+                            <path d="m3.8 12 8.2 4.3 8.2-4.3M3.8 16.8 12 21l8.2-4.2"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="logo-text">QueryNest</span>
+                        <span class="logo-subtitle">RAG Assistant</span>
+                    </div>
                 </div>
                 <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -29,9 +34,10 @@
             <!-- Upload Button -->
             <button class="upload-button" id="upload-button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 5v14M5 12h14"></path>
+                    <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"></path>
+                    <path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"></path>
                 </svg>
-                Upload PDF
+                Upload document
             </button>
 
             <!-- Hidden File Input -->
@@ -67,9 +73,18 @@
             <!-- Header -->
             <header class="header">
                 <div class="header-left">
-                    <h1>RAG Assistant</h1>
+                    <p class="header-eyebrow">Workspace</p>
+                    <h1>Document chat</h1>
                 </div>
                 <div class="header-right">
+                    <span class="account-name" id="account-name"></span>
+                    <button class="header-button" id="logout-button" title="Sign out" aria-label="Sign out">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 17l5-5-5-5"></path>
+                            <path d="M15 12H3"></path>
+                            <path d="M21 3v18"></path>
+                        </svg>
+                    </button>
                     <button class="header-button" id="settings-button" title="Settings">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="1"></circle>
@@ -85,26 +100,33 @@
                 <!-- Welcome State -->
                 <div class="welcome-screen" id="welcome-screen">
                     <div class="welcome-content">
-                        <div class="welcome-icon">✦</div>
-                        <h2>Ask your documents</h2>
-                        <p>Upload a PDF and start asking questions about its contents.</p>
+                        <div class="welcome-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                                <path d="m5.6 5.6 2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg>
+                        </div>
+                        <span class="welcome-badge">AI-powered document intelligence</span>
+                        <h2>Turn your PDFs into answers</h2>
+                        <p>Upload a document, choose your context, and ask questions in natural language.</p>
                         
                         <div class="suggested-prompts">
                             <button class="prompt-button" data-prompt="Summarize this document">
-                                <span class="prompt-icon">📖</span>
-                                <span>Summarize</span>
+                                <span class="prompt-icon" aria-hidden="true">01</span>
+                                <span><strong>Summarize</strong><small>Get the key ideas quickly</small></span>
                             </button>
                             <button class="prompt-button" data-prompt="What are the key points?">
-                                <span class="prompt-icon">🔍</span>
-                                <span>Key Points</span>
+                                <span class="prompt-icon" aria-hidden="true">02</span>
+                                <span><strong>Key points</strong><small>Extract the most important details</small></span>
                             </button>
                             <button class="prompt-button" data-prompt="Explain the main concepts">
-                                <span class="prompt-icon">💡</span>
-                                <span>Concepts</span>
+                                <span class="prompt-icon" aria-hidden="true">03</span>
+                                <span><strong>Concepts</strong><small>Explain complex topics simply</small></span>
                             </button>
                             <button class="prompt-button" data-prompt="Generate questions about this">
-                                <span class="prompt-icon">📝</span>
-                                <span>Questions</span>
+                                <span class="prompt-icon" aria-hidden="true">04</span>
+                                <span><strong>Questions</strong><small>Generate a study checklist</small></span>
                             </button>
                         </div>
                     </div>

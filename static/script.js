@@ -24,6 +24,8 @@ const modalCancel = document.getElementById('modal-cancel');
 const modalConfirm = document.getElementById('modal-confirm');
 const modalClose = document.getElementById('modal-close');
 const toastContainer = document.getElementById('toast-container');
+const accountName = document.getElementById('account-name');
+const logoutButton = document.getElementById('logout-button');
 
 /* ============================================
    STATE
@@ -38,6 +40,7 @@ let isSending = false;
    ============================================ */
 function init() {
     setupEventListeners();
+    loadAccount();
     loadDocuments();
     autoResizeTextarea();
 }
@@ -49,6 +52,7 @@ function setupEventListeners() {
     // Sidebar
     sidebarClose.addEventListener('click', closeSidebar);
     mobileMenuToggle.addEventListener('click', toggleSidebar);
+    logoutButton.addEventListener('click', logout);
     
     // Upload
     uploadButton.addEventListener('click', () => fileInput.click());
@@ -85,6 +89,31 @@ function setupEventListeners() {
             updateSendButtonState();
         });
     });
+}
+
+function loadAccount() {
+    fetch('/me')
+        .then(response => response.json())
+        .then(data => {
+            accountName.textContent = data.username || '';
+        })
+        .catch(error => console.error('Error loading account:', error));
+}
+
+async function logout() {
+    try {
+        const tokenResponse = await fetch('/csrf-token');
+        const tokenData = await tokenResponse.json();
+        const response = await fetch('/logout', {
+            method: 'POST',
+            headers: { 'X-CSRF-Token': tokenData.csrf_token }
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Sign out failed');
+        window.location.href = data.redirect;
+    } catch (error) {
+        showToast(error.message || 'Sign out failed', 'error');
+    }
 }
 
 /* ============================================

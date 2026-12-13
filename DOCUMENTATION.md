@@ -35,7 +35,7 @@ The architecture is modularized into three core layers:
 | Component Layer | Responsibilities & Key Technologies |
 |---|---|
 | **Frontend UI Layer** | Vanilla HTML5, CSS3 Glassmorphic Design, JavaScript (ES6+ async/await). Handles drag & drop PDF uploads, toast alerts, dynamic context dropdowns, and prompt actions. |
-| **REST API Middleware** | Flask web server (`app.py`). Manages route endpoints (`/chat`, `/upload`, `/loaded-files`, `/delete-pdf`), file validation, and exception handling. |
+| **REST API Middleware** | Flask web server (`app.py`). Manages authentication, per-account document ownership, route endpoints (`/chat`, `/upload`, `/loaded-files`, `/delete-pdf`), file validation, and exception handling. |
 | **RAG Knowledge Engine** | PyPDF text extraction, sliding window paragraph chunking, FAISS L2 vector index, sub-millisecond keyword overlap ranking, and Gemini SDK integration. |
 
 ---
@@ -81,6 +81,9 @@ class RAGService:
 | `/upload` | `POST` | `multipart/form-data (file)` | Uploads PDF file, chunks text & updates index. |
 | `/loaded-files` | `GET` | None | Returns JSON list of active PDF filenames. |
 | `/delete-pdf` | `POST` | `{filename}` | Deletes PDF file & purges chunks from index. |
+| `/login` | `GET`, `POST` | `{username, password}` | Signs in to a private account. |
+| `/register` | `GET`, `POST` | `{username, password}` | Creates a private account. |
+| `/logout` | `POST` | None | Ends the current account session. |
 
 ---
 
@@ -133,6 +136,8 @@ cd project
 ```ini
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_API_TIMEOUT=1.2
+SESSION_SECRET=replace_with_a_long_random_secret
+SESSION_COOKIE_SECURE=false
 ```
 
 ### Step 3: Launch Web Server
@@ -146,6 +151,7 @@ Access the application in your browser at `http://127.0.0.1:5000/`.
 ## 10. Appendix & System Maintenance
 
 - **Maintenance Checklist:**
-  - Uploaded PDFs are stored in `project/uploads/` and automatically indexed on startup.
-  - To reset the knowledge base, delete files in `project/uploads/` and restart the server.
+  - Uploaded PDFs are stored under each account in `project/uploads/<user-id>/`.
+  - Account credentials and document ownership metadata are stored in `project/data/rag_chatbot.db`.
+  - Keep `SESSION_SECRET` private and use HTTPS with `SESSION_COOKIE_SECURE=true` in production.
   - Generated PDF documentation is located at `project/RAG_Assistant_Project_Documentation.pdf`.

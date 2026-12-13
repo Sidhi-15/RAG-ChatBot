@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - QueryNest</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="auth-brand">
+            <span class="logo-text">QueryNest</span>
+            <span class="logo-subtitle">Private document workspace</span>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button class="auth-tab active" id="login-tab" type="button">Sign in</button>
+            <button class="auth-tab" id="register-tab" type="button">Create account</button>
+        </div>
+
+        <form id="auth-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" minlength="3" maxlength="80" autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" minlength="8" autocomplete="current-password" required>
+
+            <p class="auth-error" id="auth-error" role="alert"></p>
+            <button class="auth-submit" id="auth-submit" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth-help">Your documents and chat context are isolated to your account.</p>
+    </main>
+
+    <script>
+        const form = document.getElementById('auth-form');
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const submitButton = document.getElementById('auth-submit');
+        const errorMessage = document.getElementById('auth-error');
+        let mode = 'login';
+
+        function setMode(nextMode) {
+            mode = nextMode;
+            loginTab.classList.toggle('active', mode === 'login');
+            registerTab.classList.toggle('active', mode === 'register');
+            submitButton.textContent = mode === 'login' ? 'Sign in' : 'Create account';
+            document.getElementById('password').autocomplete =
+                mode === 'login' ? 'current-password' : 'new-password';
+            errorMessage.textContent = '';
+        }
+
+        loginTab.addEventListener('click', () => setMode('login'));
+        registerTab.addEventListener('click', () => setMode('register'));
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorMessage.textContent = '';
+            submitButton.disabled = true;
+
+            try {
+                const tokenResponse = await fetch('/csrf-token');
+                const tokenData = await tokenResponse.json();
+                const response = await fetch(`/${mode}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': tokenData.csrf_token
+                    },
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Authentication failed');
+                }
+                window.location.href = data.redirect;
+            } catch (error) {
+                errorMessage.textContent = error.message;
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

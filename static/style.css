@@ -22,6 +22,121 @@ body {
     overflow: hidden;
 }
 
+.auth-page {
+    overflow: auto;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: min(420px, 100%);
+    padding: 32px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-xl);
+}
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+.auth-brand .logo-text {
+    font-size: 24px;
+}
+
+.logo-subtitle {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 24px;
+    padding: 4px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+.auth-tab {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.auth-tab.active {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.auth-card label {
+    display: block;
+    margin: 16px 0 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+.auth-error {
+    min-height: 20px;
+    margin-top: 12px;
+    color: var(--accent-error);
+    font-size: 13px;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent-blue);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.auth-help {
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: center;
+}
+
+.account-name {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
 /* ============================================
    COLOR VARIABLES
    ============================================ */
@@ -440,7 +555,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 1;
+    flex: 0 0 auto;
     padding: 40px 24px;
     text-align: center;
 }
@@ -1276,5 +1391,389 @@ body {
     .toast {
         width: 100%;
         max-width: none;
+    }
+}
+
+/* Refined visual system */
+body {
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #080b14;
+    color: #f8fafc;
+}
+
+:root {
+    --bg-primary: #080b14;
+    --bg-secondary: rgba(15, 19, 32, 0.96);
+    --bg-tertiary: #161b2b;
+    --bg-hover: #20263a;
+    --border-color: rgba(148, 163, 184, 0.14);
+    --text-primary: #f8fafc;
+    --text-secondary: #9aa4b6;
+    --accent-blue: #7c5cff;
+    --accent-blue-hover: #6849e8;
+    --accent-cyan: #45d6c5;
+}
+
+.app-container {
+    background:
+        radial-gradient(circle at 78% 12%, rgba(124, 92, 255, 0.12), transparent 30%),
+        var(--bg-primary);
+}
+
+.sidebar {
+    width: 292px;
+    padding: 22px 18px;
+    gap: 24px;
+}
+
+.app-logo {
+    gap: 12px;
+}
+
+.logo-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid rgba(124, 92, 255, 0.38);
+    border-radius: 13px;
+    color: #b9acff;
+    background: linear-gradient(145deg, rgba(124, 92, 255, 0.24), rgba(69, 214, 197, 0.08));
+    box-shadow: 0 8px 24px rgba(124, 92, 255, 0.16);
+}
+
+.logo-mark svg {
+    width: 23px;
+    height: 23px;
+}
+
+.logo-text {
+    display: block;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.logo-subtitle {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.upload-button {
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-blue), #9275ff);
+    box-shadow: 0 10px 24px rgba(124, 92, 255, 0.22);
+}
+
+.upload-button:hover {
+    background: linear-gradient(135deg, #8b70ff, #7554f7);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(124, 92, 255, 0.28);
+}
+
+.section-title {
+    letter-spacing: 0.12em;
+}
+
+.empty-documents {
+    padding: 32px 16px;
+    border: 1px dashed rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    background: rgba(22, 27, 43, 0.42);
+    opacity: 1;
+}
+
+.document-item {
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(22, 27, 43, 0.72);
+}
+
+.header {
+    padding: 18px 28px;
+    background: rgba(8, 11, 20, 0.72);
+    backdrop-filter: blur(18px);
+}
+
+.header-eyebrow {
+    margin-bottom: 3px;
+    color: var(--accent-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.header-left h1 {
+    font-size: 21px;
+    font-weight: 650;
+}
+
+.welcome-screen {
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 48px 24px;
+    overflow: hidden;
+}
+
+.welcome-content {
+    max-width: 760px;
+    gap: 18px;
+}
+
+.welcome-icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 4px;
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    border-radius: 22px;
+    color: #b9acff;
+    background: linear-gradient(145deg, rgba(124, 92, 255, 0.22), rgba(69, 214, 197, 0.06));
+    box-shadow: 0 18px 45px rgba(124, 92, 255, 0.18);
+    opacity: 1;
+}
+
+.welcome-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.welcome-badge {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 7px 11px;
+    border: 1px solid rgba(69, 214, 197, 0.22);
+    border-radius: 999px;
+    color: #79e7dc;
+    background: rgba(69, 214, 197, 0.07);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.welcome-content h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 720;
+    letter-spacing: -0.04em;
+}
+
+.welcome-content p {
+    max-width: 570px;
+    margin: 0 auto 12px;
+    line-height: 1.7;
+}
+
+.suggested-prompts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.prompt-button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(22, 27, 43, 0.62);
+    min-height: 82px;
+}
+
+.prompt-button:hover {
+    border-color: rgba(124, 92, 255, 0.5);
+    background: rgba(32, 38, 58, 0.82);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.prompt-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    color: #b9acff;
+    background: rgba(124, 92, 255, 0.13);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.prompt-button > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+}
+
+.prompt-button strong {
+    font-size: 14px;
+}
+
+.prompt-button small {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.messages-container {
+    padding: 32px max(24px, calc((100% - 860px) / 2));
+}
+
+.message.user .message-content {
+    background: linear-gradient(135deg, var(--accent-blue), #6849e8);
+    border-bottom-right-radius: 5px;
+    box-shadow: 0 10px 24px rgba(124, 92, 255, 0.16);
+}
+
+.message.assistant .message-content {
+    background: rgba(22, 27, 43, 0.78);
+    border-bottom-left-radius: 5px;
+}
+
+.message-content {
+    max-width: 72%;
+    padding: 14px 17px;
+    border-radius: 16px;
+}
+
+.loading-indicator {
+    margin: 0 auto 12px;
+}
+
+.input-area {
+    padding: 16px max(24px, calc((100% - 860px) / 2)) 20px;
+    background: rgba(8, 11, 20, 0.82);
+    backdrop-filter: blur(18px);
+}
+
+.context-button {
+    border-radius: 999px;
+}
+
+.input-wrapper {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: rgba(22, 27, 43, 0.72);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+}
+
+.chat-input {
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+}
+
+.chat-input:focus {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.send-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(124, 92, 255, 0.24);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 280px;
+    }
+
+    .header {
+        padding: 14px 16px 14px 64px;
+    }
+
+    .welcome-screen {
+        padding: 28px 16px;
+        align-items: flex-start;
+    }
+
+    .welcome-content h2 {
+        font-size: 32px;
+    }
+
+    .suggested-prompts {
+        grid-template-columns: 1fr;
+    }
+
+    .messages-container {
+        padding: 24px 16px;
+    }
+
+    .input-area {
+        padding: 12px 16px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 100%;
+    }
+
+    .welcome-badge {
+        font-size: 9px;
+    }
+
+    .prompt-button {
+        min-height: 72px;
+        padding: 14px;
+    }
+
+    .message-content {
+        max-width: 88%;
+    }
+}
+
+@media (max-height: 780px) {
+    .welcome-screen {
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 16px 24px 24px;
+        overflow: hidden;
+    }
+
+    .welcome-content {
+        gap: 12px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .welcome-icon,
+    .welcome-badge,
+    .welcome-content h2 {
+        display: none;
+    }
+
+    .welcome-content p {
+        max-width: none;
+        margin: 0 0 8px;
+        line-height: 1.5;
+        text-align: left;
+    }
+
+    .suggested-prompts {
+        gap: 10px;
+        margin-top: 4px;
+    }
+
+    .prompt-button {
+        min-height: 68px;
+        padding: 12px 14px;
     }
 }

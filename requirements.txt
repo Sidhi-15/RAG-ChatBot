@@ -1,5 +1,5 @@
 flask
-google-generativeai
+google-genai
 faiss-cpu
 python-dotenv
 numpy

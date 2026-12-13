@@ -116,6 +116,9 @@ venv.bak/
 uploads/*
 !uploads/.gitkeep
 
+# Private account and document metadata
+data/
+
 # Spyder project settings
 .spyderproject
 .spyproject
